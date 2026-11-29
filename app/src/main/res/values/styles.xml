@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BottomDialogAnimation">
+        <item name="android:windowEnterAnimation">@anim/slide_in_up</item>
+        <item name="android:windowExitAnimation">@anim/slide_out_down</item>
+    </style>
+
+    <style name="PetImageRounded">
+        <item name="cornerSize">25dp</item>
+    </style>
+
+    <!-- Modern App Card Style -->
+    <style name="Widget.AdurePets.CardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/surfaceVariant</item>
+    </style>
+
+    <!-- Modern Primary Button Style -->
+    <style name="Widget.AdurePets.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="Widget.App.Chip.Category" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="android:checkable">true</item>
+        <item name="chipIconVisible">true</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="closeIconVisible">false</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">12sp</item>
+        <item name="chipIconSize">22dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipStrokeColor">@color/bg_stroke_pet_chip</item>
+        <item name="chipStrokeWidth">1.5dp</item>
+    </style>
+
+    <style name="Widget.App.Chip.Dog" parent="Widget.App.Chip.Category">
+        <item name="chipIcon">@drawable/ic_dog</item>
+        <item name="chipBackgroundColor">@color/bg_chip_dog</item>
+    </style>
+
+    <style name="Widget.App.Chip.Cat" parent="Widget.App.Chip.Category">
+        <item name="chipIcon">@drawable/ic_cat</item>
+        <item name="chipBackgroundColor">@color/bg_chip_cat</item>
+    </style>
+
+    <style name="Widget.App.Chip.Aquatic" parent="Widget.App.Chip.Category">
+        <item name="chipIcon">@drawable/ic_aquatic</item>
+        <item name="chipBackgroundColor">@color/bg_chip_aquatic</item>
+    </style>
+
+    <style name="Widget.App.Chip.Reptile" parent="Widget.App.Chip.Category">
+        <item name="chipIcon">@drawable/ic_reptile</item>
+        <item name="chipBackgroundColor">@color/bg_chip_reptile</item>
+    </style>
+
+    <style name="Widget.App.Chip.Bird" parent="Widget.App.Chip.Category">
+        <item name="chipIcon">@drawable/ic_bird</item>
+        <item name="chipBackgroundColor">@color/bg_chip_bird</item>
+    </style>
+
+    <style name="Widget.App.Chip.Rodent" parent="Widget.App.Chip.Category">
+        <item name="chipIcon">@drawable/ic_rodent</item>
+        <item name="chipBackgroundColor">@color/bg_chip_rodent</item>
+    </style>
+
+    <style name="Widget.App.CategoryTile" parent="Widget.MaterialComponents.Button">
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:stateListAnimator">@animator/bounce</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="rippleColor">#14000000</item>
+        <item name="iconGravity">top</item>
+        <item name="iconTint">@null</item>
+        <item name="iconSize">72dp</item>
+    </style>
+
+    <style name="ShopInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">#FFFBF2</item>
+        <item name="boxStrokeColor">@color/shop_input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">#4C9A92</item>
+        <item name="android:textColorHint">#7A6F63</item>
+        <item name="prefixTextColor">#2F6F69</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+
+    <style name="ShopDropdown" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">#FFFBF2</item>
+        <item name="boxStrokeColor">@color/shop_input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">#4C9A92</item>
+        <item name="android:textColorHint">#7A6F63</item>
+        <item name="endIconTint">#4C9A92</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+    <style name="ShopChip" parent="Widget.MaterialComponents.Chip.Filter">
+        <item name="chipBackgroundColor">@color/shop_chip_bg</item>
+        <item name="android:textColor">@color/shop_chip_text</item>
+        <item name="chipStrokeColor">#D9CFB8</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="checkedIconTint">#FFFFFF</item>
+        <item name="rippleColor">#D9EEEB</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

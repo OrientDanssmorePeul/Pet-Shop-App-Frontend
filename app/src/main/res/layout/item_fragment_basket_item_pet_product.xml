@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/basketItemCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="7dp"
+    app:cardBackgroundColor="#FFFBF2"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="2dp"
+    app:strokeColor="#E6DCC5"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/productImageCard"
+            android:layout_width="104dp"
+            android:layout_height="104dp"
+            app:cardBackgroundColor="#F2E8D9"
+            app:cardCornerRadius="17dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/basketProductImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/basketProductName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Premium Pet Food"
+            android:textColor="#1F3A2E"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/deleteBasketItemBtn"
+            app:layout_constraintStart_toEndOf="@id/productImageCard"
+            app:layout_constraintTop_toTopOf="@id/productImageCard" />
+
+        <TextView
+            android:id="@+id/basketShopName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Happy Pets"
+            android:textColor="#77716B"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toStartOf="@id/deleteBasketItemBtn"
+            app:layout_constraintStart_toStartOf="@id/basketProductName"
+            app:layout_constraintTop_toBottomOf="@id/basketProductName" />
+
+        <ImageButton
+            android:id="@+id/deleteBasketItemBtn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_delete_button"
+            android:clickable="true"
+            android:contentDescription="Remove item"
+            android:focusable="true"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_trash"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#CD1C18" />
+
+        <View
+            android:id="@+id/basketDivider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="14dp"
+            android:background="#E6DCC5"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/productImageCard" />
+
+        <TextView
+            android:id="@+id/quantityLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:letterSpacing="0.08"
+            android:text="QUANTITY"
+            android:textColor="#806B4B"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/basketDivider" />
+
+        <LinearLayout
+            android:id="@+id/basketQuantityWrapper"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginTop="7dp"
+            android:background="@drawable/bg_white_rounded"
+            android:backgroundTint="#F2E8D9"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="4dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/quantityLabel">
+
+            <ImageButton
+                android:id="@+id/minusBasketItem"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Decrease quantity"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_minus"
+                app:tint="#8B5E3C" />
+
+            <TextView
+                android:id="@+id/basketQuantityText"
+                android:layout_width="42dp"
+                android:layout_height="32dp"
+                android:background="@android:color/transparent"
+                android:gravity="center"
+                android:inputType="number"
+                android:maxLength="3"
+                android:padding="0dp"
+                android:selectAllOnFocus="true"
+                android:text="1"
+                android:textColor="#1F3A2E"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/plusBasketItem"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Increase quantity"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_plus_small"
+                app:tint="#8B5E3C" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/basketSubtotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RM 29.90"
+            android:textColor="#8B5E3C"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/basketQuantityWrapper"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/basketQuantityWrapper" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/saveQuantityBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Save"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:visibility="visible"
+            app:backgroundTint="#8B5E3C"
+            app:cornerRadius="18dp"
+            app:icon="@drawable/ic_check"
+            app:iconGravity="textStart"
+            app:iconPadding="4dp"
+            app:iconTint="#FFFFFF"
+            app:layout_constraintEnd_toEndOf="@id/basketQuantityWrapper"
+            app:layout_constraintStart_toStartOf="@id/basketQuantityWrapper"
+            app:layout_constraintTop_toBottomOf="@id/basketQuantityWrapper" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

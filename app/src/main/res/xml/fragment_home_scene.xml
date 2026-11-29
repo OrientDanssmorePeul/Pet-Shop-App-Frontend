@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Transition
+        android:id="@+id/swipeTransition"
+        app:constraintSetStart="@id/start"
+        app:constraintSetEnd="@id/end"
+        app:duration="300"
+        app:motionInterpolator="easeInOut">
+        <OnSwipe
+            app:touchAnchorId="@id/welcomeAppBar"
+            app:touchAnchorSide="bottom"
+            app:dragDirection="dragUp"
+            app:onTouchUp="autoComplete"
+            app:nestedScrollFlags="supportScrollUp" />
+    </Transition>
+
+
+
+    <ConstraintSet android:id="@+id/start">
+        <Constraint
+            android:id="@id/welcomeAppBar"
+            android:layout_width="match_parent"
+            android:layout_height="0dp">
+            <Layout
+                app:layout_constraintTop_toBottomOf="@+id/top"
+                app:layout_constraintBottom_toTopOf="@+id/homeNestedScroll"/>
+        </Constraint>
+        <Constraint
+            android:id="@id/homeNestedScroll"
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent">
+            <Layout
+                app:layout_constraintTop_toBottomOf="parent"/>
+        </Constraint>
+
+    </ConstraintSet>
+
+    <ConstraintSet android:id="@+id/end">
+
+        <Constraint
+            android:id="@id/welcomeAppBar"
+            android:layout_width="match_parent"
+            android:layout_height="0dp">
+            <Layout
+                app:layout_constraintTop_toBottomOf="@+id/top"
+                app:layout_constraintBottom_toBottomOf="@+id/top"/>
+        </Constraint>
+
+        <Constraint
+            android:id="@id/homeNestedScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp">
+            <Layout
+                app:layout_constraintTop_toBottomOf="@id/welcomeAppBar"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </Constraint>
+
+    </ConstraintSet>
+
+</MotionScene>

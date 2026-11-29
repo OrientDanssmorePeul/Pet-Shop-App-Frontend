@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand & Primary Colors (Modern Pet Teal / Emerald) -->
+    <color name="primary">#006A60</color>
+    <color name="onPrimary">#FFFFFF</color>
+    <color name="primaryContainer">#74F8E9</color>
+    <color name="onPrimaryContainer">#00201C</color>
+
+    <!-- Secondary / Accent Colors (Warm Coral / Amber) -->
+    <color name="secondary">#8C5000</color>
+    <color name="onSecondary">#FFFFFF</color>
+    <color name="secondaryContainer">#FFDCC2</color>
+    <color name="onSecondaryContainer">#2D1600</color>
+
+    <!-- Surface & Background Tones -->
+    <color name="background">#FAFDFB</color>
+    <color name="onBackground">#191C1B</color>
+    <color name="surface">#FAFDFB</color>
+    <color name="onSurface">#191C1B</color>
+    <color name="surfaceVariant">#DAE5E1</color>
+    <color name="onSurfaceVariant">#3F4946</color>
+
+    <!-- UI Elements & Feedback -->
+    <color name="black">#191C1B</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="error_red">#BA1A1A</color>
+    <color name="onError">#FFFFFF</color>
+    <color name="errorContainer">#FFDAD6</color>
+</resources>

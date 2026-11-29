@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="#FFFBF2"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="#D9CFB8">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/orderIdText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Order #12345"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="#2F6F69"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/orderStatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="#FBE3A1"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:text="PENDING"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="#7A4F1F"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="12dp"
+            android:background="#E6DCC5" />
+
+        <TextView
+            android:id="@+id/productNameText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Premium Dog Food"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            android:textColor="#3A332D"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/productDescriptionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Healthy premium food for adult dogs."
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="#7A6F63" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/productTypeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FOOD"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="#B8793E"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/productPetTypesText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="DOG"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="#7A6F63" />
+
+            <TextView
+                android:id="@+id/productQuantityText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Qty: 2"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="#3A332D"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="12dp"
+            android:background="#E6DCC5" />
+
+        <TextView
+            android:id="@+id/buyerNameText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="John Doe"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="#3A332D"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/buyerPhoneText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="012-3456789"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="#7A6F63" />
+
+        <TextView
+            android:id="@+id/buyerEmailText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="user@gmail.com"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="#7A6F63" />
+
+        <TextView
+            android:id="@+id/buyerAddressText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="123 Jalan Example, Petaling Jaya"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="#7A6F63" />
+
+        <TextView
+            android:id="@+id/buyerPostalCodeText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="47300"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="#7A6F63" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/acceptOrderButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Accept"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="#4C9A92"
+                app:cornerRadius="10dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancelOrderButton"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Cancel"
+                android:textAllCaps="false"
+                android:textColor="#C62828"
+                app:cornerRadius="10dp"
+                app:strokeColor="#C62828"
+                app:strokeWidth="1dp" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/orderPriceText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RM 1,200.00"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="#2F6F69"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
