@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.google.gms.google.services)
 }
 
 android {
@@ -42,6 +43,8 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.storage)
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
@@ -67,4 +70,5 @@ dependencies {
     implementation("com.stripe:stripe-android:23.19.0")
     implementation ("androidx.constraintlayout:constraintlayout:2.2.0")
 
+    implementation("org.maplibre.gl:android-sdk:13.6.1")
 }

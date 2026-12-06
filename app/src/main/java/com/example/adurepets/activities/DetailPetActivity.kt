@@ -17,10 +17,12 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.toColorInt
 import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.NestedScrollView
+import androidx.fragment.app.FragmentContainerView
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -28,6 +30,7 @@ import com.example.adurepets.ApiService
 import com.example.adurepets.R
 import com.example.adurepets.RetrofitInstance
 import com.example.adurepets.adapters.PetImageListAdapter
+import com.example.adurepets.fragments.fg_main.CustomerChatFragment
 import com.example.adurepets.models.Pet
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -74,11 +77,12 @@ class DetailPetActivity : AppCompatActivity() {
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_pet_detail)
-
+        window.statusBarColor = "#8B5E3C".toColorInt()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            WindowInsetsCompat.CONSUMED
         }
 
         val backButton: ImageView = findViewById(R.id.backBtn)
@@ -109,7 +113,11 @@ class DetailPetActivity : AppCompatActivity() {
         update()
 
         backButton.setOnClickListener {
-            finish()
+            if (supportFragmentManager.backStackEntryCount > 0) {
+                supportFragmentManager.popBackStack()
+            } else {
+                finish()
+            }
         }
         addBasketButton.setOnClickListener {
             toggleLikeButton()
@@ -159,6 +167,34 @@ class DetailPetActivity : AppCompatActivity() {
                 startActivity(intent)
             }
         }
+        findViewById<MaterialButton>(R.id.chatSellerBtn).setOnClickListener {
+            val currentSellerId = petInfo.sellerId
+            val currentPetId = petInfo.id
+            if (currentSellerId != null && currentPetId != null) {
+                val fragment = CustomerChatFragment().apply {
+                    arguments = Bundle().apply {
+                        putInt("sellerId", currentSellerId)
+                        putInt("petId", currentPetId)
+                        putString("sellerName", sellerContactName.text.toString())
+                        putString("petName", petNameDtl.text.toString())
+                        putString("petBreed", petBreedDtl.text.toString())
+                    }
+                }
+                detailScroll.visibility = View.GONE
+                findViewById<LinearLayout>(R.id.contactBar).visibility = View.GONE
+                findViewById<FragmentContainerView>(R.id.chatFragmentContainer).visibility = View.VISIBLE
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.chatFragmentContainer, fragment)
+                    .addToBackStack(null)
+                    .commit()
+            }
+        }
+        supportFragmentManager.addOnBackStackChangedListener {
+            val showingChat = supportFragmentManager.backStackEntryCount > 0
+            findViewById<FragmentContainerView>(R.id.chatFragmentContainer).visibility= if (showingChat) View.VISIBLE else View.GONE
+            detailScroll.visibility = if (showingChat) View.GONE else View.VISIBLE
+            findViewById<LinearLayout>(R.id.contactBar).visibility = if (showingChat) View.GONE else View.VISIBLE
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -177,7 +213,9 @@ class DetailPetActivity : AppCompatActivity() {
                     return@launch
                 }
                 petInfo = response.body() ?: return@launch
-                loadSellerContact(petId)
+                petInfo.sellerId?.let { id ->
+                    loadSellerContact(id)
+                }
                 val response2 = api.getImagePet(petId)
                 if (response2.isSuccessful) {
 
@@ -246,10 +284,10 @@ class DetailPetActivity : AppCompatActivity() {
             }
         }
     }
-    private fun loadSellerContact(petId: Int) {
+    private fun loadSellerContact(sellerId: Int) {
         lifecycleScope.launch {
             try {
-                val response = api.getSellerContact(petId)
+                val response = api.getSellerContact(sellerId)
                 if (!response.isSuccessful) {
                     Log.e("SELLER", "Seller request failed: ${response.code()}")
                     return@launch

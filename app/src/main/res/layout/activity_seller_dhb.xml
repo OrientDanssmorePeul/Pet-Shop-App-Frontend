@@ -9,7 +9,6 @@
     android:background="#F4EFE1"
     tools:context=".activities.SellerDhbActivity">
 
-    <!-- HERO STATS CARD (teal) -->
     <LinearLayout
         android:id="@+id/sellerCardInfo"
         android:layout_width="0dp"

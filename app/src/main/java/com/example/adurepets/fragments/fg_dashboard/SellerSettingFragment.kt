@@ -49,6 +49,12 @@ class SellerSettingFragment : Fragment(R.layout.fragment_seller_setting) {
                 .addToBackStack("EditShopInfo")
                 .commit()
         }
+        view.findViewById<LinearLayout>(R.id.rowSellerMessages).setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, SellerConversation(), "SellerConversation")
+                .addToBackStack("SellerConversation")
+                .commit()
+        }
     }
 
     private fun showLogoutConfirmation() {

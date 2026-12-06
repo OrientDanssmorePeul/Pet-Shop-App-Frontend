@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "28240200972",
+    "project_id": "adurepets",
+    "storage_bucket": "adurepets.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:28240200972:android:c43a87953a42461eaa7529",
+        "android_client_info": {
+          "package_name": "com.example.adurepets"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1Z2ziIuWUzywDkyX7A5Ax_UuA4fVDbec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

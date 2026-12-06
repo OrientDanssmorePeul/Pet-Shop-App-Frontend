@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -16,11 +17,9 @@ class AuthActivity : AppCompatActivity() {
     private lateinit var authScreen: FrameLayout
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.TRANSPARENT
         enableEdgeToEdge()
         setContentView(R.layout.activity_auth)
-        val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
-        windowInsetsController.isAppearanceLightStatusBars = false
+        window.statusBarColor = "#000000".toColorInt()
 
         authScreen = findViewById(R.id.authFrame)
         val value = intent.getStringExtra("auth")

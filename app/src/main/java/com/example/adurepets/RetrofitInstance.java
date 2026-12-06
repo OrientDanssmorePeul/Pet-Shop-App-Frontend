@@ -16,7 +16,9 @@ public class RetrofitInstance {
 //    http://10.0.2.2:8080/
 //    Phone Hostpot
 //    http://10.42.193.158:8080/
-    public static final String BASE_URL = "http://192.168.0.38:8080/";
+//    Ngrok
+//    https://prodigy-armored-succulent.ngrok-free.dev
+    public static final String BASE_URL = "https://prodigy-armored-succulent.ngrok-free.dev/";
 
     private static final Moshi moshi = new Moshi.Builder()
             .add(new KotlinJsonAdapterFactory())

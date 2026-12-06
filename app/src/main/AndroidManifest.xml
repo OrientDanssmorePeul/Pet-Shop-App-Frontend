@@ -17,10 +17,12 @@
         android:usesCleartextTraffic="true">
         <activity
             android:name=".activities.UpdatePetProductActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".activities.NewPetProductActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".activities.IntroductionActivity"
             android:exported="false" />
@@ -30,13 +32,16 @@
         <activity
             android:name=".activities.UpdatePetActivity"
             android:exported="false"
-            tools:targetApi="26" />
+            tools:targetApi="26"
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".activities.NewPetActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".activities.SellerDhbActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".activities.ProfileActivity"
             android:exported="false" />
@@ -45,7 +50,8 @@
             android:exported="false" />
         <activity
             android:name=".activities.MainActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".activities.AuthActivity"
             android:exported="false" />

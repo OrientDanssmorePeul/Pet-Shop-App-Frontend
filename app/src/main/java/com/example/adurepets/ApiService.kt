@@ -18,6 +18,7 @@ import com.example.adurepets.models.Seller
 import com.example.adurepets.models.SellerDashboardData
 import com.example.adurepets.models.SellerOrderItem
 import com.example.adurepets.models.SellerRegisterRequest
+import com.example.adurepets.models.TokenResponse
 import com.example.adurepets.models.User
 import okhttp3.MultipartBody
 import okhttp3.ResponseBody
@@ -25,6 +26,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.PATCH
 import retrofit2.http.POST
@@ -39,6 +41,9 @@ interface ApiService {
 
     @POST("login")
     suspend fun login(@Body userInfo: MutableMap<String, String>): Response<ResponseBody>
+
+    @GET("test-token")
+    suspend fun testToken(): Response<TokenResponse>
 
     @GET("pets")
     suspend fun getPets(
@@ -203,6 +208,6 @@ interface ApiService {
     @DELETE("pets/{id}")
     suspend fun deletePet(@Path("id") id: Int): Response<ResponseBody>
 
-    @GET("pets/{petId}/sellerContact")
-    suspend fun getSellerContact(@Path("petId") petId: Int): Response<Seller>
+    @GET("pets/{sellerId}/sellerContact")
+    suspend fun getSellerContact(@Path("sellerId") sellerId: Int): Response<Seller>
 }

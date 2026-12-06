@@ -206,33 +206,27 @@
                             android:textSize="24sp" />
 
                     </LinearLayout>
-
-<!--                    &lt;!&ndash; Order Notifications &ndash;&gt;-->
-<!--                    <LinearLayout-->
-<!--                        android:layout_width="match_parent"-->
-<!--                        android:layout_height="70dp"-->
-<!--                        android:gravity="center_vertical"-->
-<!--                        android:paddingHorizontal="20dp"-->
-<!--                        android:orientation="horizontal">-->
-
-<!--                        <TextView-->
-<!--                            android:layout_width="0dp"-->
-<!--                            android:layout_height="wrap_content"-->
-<!--                            android:layout_weight="1"-->
-<!--                            android:text="Order notifications"-->
-<!--                            android:textColor="#171717"-->
-<!--                            android:textSize="16sp" />-->
-
-<!--                        <com.google.android.material.materialswitch.MaterialSwitch-->
-<!--                            android:id="@+id/orderNotificationsSwitch"-->
-<!--                            android:layout_width="wrap_content"-->
-<!--                            android:layout_height="wrap_content"-->
-<!--                            android:checked="true"-->
-<!--                            app:thumbTint="@color/white"-->
-<!--                            app:trackTint="#416F40" />-->
-
-<!--                    </LinearLayout>-->
-
+                    <LinearLayout
+                        android:id="@+id/messages"
+                        android:layout_width="match_parent"
+                        android:layout_height="70dp"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="20dp"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Messages"
+                            android:textColor="#171717"
+                            android:textSize="16sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="›"
+                            android:textColor="#8B5E3C"
+                            android:textSize="24sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
@@ -257,7 +251,6 @@
 
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Fragment Container -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/profileFragmentContainer"
         android:layout_width="0dp"

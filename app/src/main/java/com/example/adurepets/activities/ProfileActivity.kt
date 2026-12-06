@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.NestedScrollView
@@ -23,6 +24,7 @@ import com.example.adurepets.RetrofitInstance
 import com.example.adurepets.SessionManager
 import com.example.adurepets.fragments.EditDeliveryAddressFragment
 import com.example.adurepets.fragments.EditProfileFragment
+import com.example.adurepets.fragments.fg_main.ConversationFragment
 import com.example.adurepets.fragments.fg_main.OrdersFragment
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
@@ -44,20 +46,12 @@ class ProfileActivity : AppCompatActivity() {
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_profile)
-
+        window.statusBarColor = "#8B5E3C".toColorInt()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-            )
-
-            v.setPadding(
-                systemBars.left,
-                systemBars.top,
-                systemBars.right,
-                systemBars.bottom
-            )
-
-            insets
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            WindowInsetsCompat.CONSUMED
         }
 
         apiCall = RetrofitInstance.getApi(this)
@@ -89,6 +83,9 @@ class ProfileActivity : AppCompatActivity() {
         }
         findViewById<LinearLayout>(R.id.orders).setOnClickListener {
             openFragment(OrdersFragment())
+        }
+        findViewById<LinearLayout>(R.id.messages).setOnClickListener {
+            openFragment(ConversationFragment())
         }
         logOutBtn.setOnClickListener {
 

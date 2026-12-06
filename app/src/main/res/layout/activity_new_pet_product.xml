@@ -17,7 +17,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Title -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -35,7 +34,6 @@
             android:textColor="#5A5048"
             android:textSize="14sp" />
 
-        <!-- ==================== PRODUCT PHOTO ==================== -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -82,7 +80,6 @@
             app:strokeColor="#4C9A92"
             app:strokeWidth="1.5dp" />
 
-        <!-- ==================== PRODUCT INFORMATION ==================== -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -92,7 +89,6 @@
             android:textSize="17sp"
             android:textStyle="bold" />
 
-        <!-- Title -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/productTitleLayout"
             style="@style/ShopInput"
@@ -110,7 +106,6 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Category -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/petSupplyTypeMenu"
             style="@style/ShopDropdown"
@@ -128,7 +123,6 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- For Pet Types -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/forPetTypesMenu"
             android:layout_width="match_parent"
@@ -224,7 +218,6 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Price -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/productPriceLayout"
             style="@style/ShopInput"
@@ -243,7 +236,6 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Stock -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/productStockLayout"
             style="@style/ShopInput"
@@ -261,7 +253,6 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Description -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/productDescriptionLayout"
             style="@style/ShopInput"
@@ -281,7 +272,6 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Create Product -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

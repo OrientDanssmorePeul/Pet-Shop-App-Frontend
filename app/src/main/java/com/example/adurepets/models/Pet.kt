@@ -15,5 +15,6 @@ data class Pet(
     val animalType: AnimalType? = null,
     val breed: String? = null,
     val available: Boolean,
+    val sellerId: Int? = null,
     val displayImage: Int? = null
 )

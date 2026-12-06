@@ -527,7 +527,6 @@
 
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Fixed bottom contact bar -->
     <LinearLayout
         android:id="@+id/contactBar"
         android:layout_width="match_parent"
@@ -535,27 +534,57 @@
         android:background="#FFFBF2"
         android:elevation="12dp"
         android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
+        android:paddingHorizontal="16dp"
         android:paddingVertical="14dp"
+        android:gravity="center"
+        android:weightSum="2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/contactSellerBtn"
-            android:layout_width="match_parent"
+            android:id="@+id/chatSellerBtn"
+            android:layout_width="0dp"
             android:layout_height="54dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#FFFFFF"
+            android:text="Chat"
+            android:textAllCaps="false"
+            android:textColor="#8B5E3C"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:strokeColor="#8B5E3C"
+            app:strokeWidth="1dp"
+            app:cornerRadius="16dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/contactSellerBtn"
+            android:layout_width="0dp"
+            android:layout_height="54dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
             android:backgroundTint="#8B5E3C"
             android:text="Contact Seller"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:textStyle="bold"
             app:cornerRadius="16dp" />
 
     </LinearLayout>
 
-    <!-- Loading screen -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/chatFragmentContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#FAF9F6"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/backBtn"
+        app:layout_constraintBottom_toTopOf="@id/contactBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <LinearLayout
         android:id="@+id/loadingScreen"
         android:layout_width="match_parent"

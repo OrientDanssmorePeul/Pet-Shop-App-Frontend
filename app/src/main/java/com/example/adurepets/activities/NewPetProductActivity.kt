@@ -89,17 +89,14 @@ class NewPetProductActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_new_pet_product)
-
+        window.statusBarColor = "#4C9A92".toColorInt()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainScrollable)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(
-                systemBars.left,
-                systemBars.top,
-                systemBars.right,
-                systemBars.bottom
-            )
-            insets
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            WindowInsetsCompat.CONSUMED
         }
+
         apiCall = RetrofitInstance.getApi(this)
         val productTitle= findViewById<TextInputEditText>(R.id.productTitle)
         val productPrice = findViewById<TextInputEditText>(R.id.productPrice)
